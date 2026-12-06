@@ -1,0 +1,45 @@
+# ===== Streamlit app repo: push ONLY code + trained weights =====
+
+# --- project data (course rule: never upload data, audio or labels) ---
+*.csv
+# made-up demo file, not project data
+!assets/sample_episode.csv
+*.tsv
+*.xlsx
+*.parquet
+*.npy
+*.npz
+*.zip
+*.mp3
+*.wav
+*.m4a
+Dataset/
+data/
+
+# --- model files: keep only the app model ---
+*.pt
+*.pth
+*.bin
+*.safetensors
+!models/emotion_model.pt
+models/PUT_MODEL_HERE.txt
+
+# --- Python / environments ---
+.venv/
+venv/
+env/
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+*.egg-info/
+
+# --- Streamlit secrets (never commit) ---
+.streamlit/secrets.toml
+
+# --- editors / OS ---
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini
+~$*

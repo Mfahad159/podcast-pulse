@@ -1,0 +1,9 @@
+--extra-index-url https://download.pytorch.org/whl/cpu
+torch==2.7.1+cpu
+transformers>=4.44,<5
+sentencepiece
+streamlit>=1.46
+pandas
+numpy
+plotly
+scikit-learn
