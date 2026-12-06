@@ -6,7 +6,7 @@ import plotly.graph_objects as go
 from src.config import EMOTION_COLORS
 
 LAYOUT = dict(template="plotly_white", margin=dict(l=10, r=10, t=30, b=10),
-              font=dict(family="Inter, sans-serif", size=12), legend_title_text="")
+              font=dict(family="Source Sans Pro, sans-serif", size=13, color="#31333F"), legend_title_text="")
 
 
 def trend_chart(df: pd.DataFrame, bin_minutes: int, classes: list[str]):

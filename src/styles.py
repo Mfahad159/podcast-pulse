@@ -1,36 +1,37 @@
-"""Custom CSS: header banner, KPI cards, Urdu text, tabs."""
+"""Styling aligned with the Streamlit Design System (Figma community kit):
+Source Sans Pro, primary #FF4B4B, text #31333F, secondary surface #F0F2F6, 0.5rem radii, light 1px borders."""
 import streamlit as st
 
-CSS = """
+PRIMARY = "#FF4B4B"
+TEXT = "#31333F"
+MUTED = "#808495"
+SURFACE = "#F0F2F6"
+BORDER = "rgba(49, 51, 63, 0.2)"
+
+CSS = f"""
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Nastaliq+Urdu&display=swap');
-html, body, [class*="css"], .stMarkdown, .stText { font-family: 'Inter', sans-serif; }
-.block-container { padding-top: 1.6rem; max-width: 1250px; }
+@import url('https://fonts.googleapis.com/css2?family=Source+Sans+Pro:wght@400;600;700&family=Noto+Nastaliq+Urdu&display=swap');
+html, body, [class*="css"] {{ font-family: 'Source Sans Pro', sans-serif; color: {TEXT}; }}
+.block-container {{ padding-top: 2rem; max-width: 1200px; }}
 
-.hero { background: linear-gradient(120deg, #0f172a 0%, #1e3a5f 60%, #24527a 100%);
-        color: #fff; padding: 26px 32px; border-radius: 18px; margin-bottom: 18px;
-        box-shadow: 0 10px 30px rgba(15,23,42,.18); }
-.hero h1 { color:#fff; font-size: 2.0rem; font-weight: 700; margin: 0 0 4px 0; letter-spacing:-.5px; }
-.hero p  { color:#cbd5e1; margin: 0; font-size: .98rem; }
-.hero .pill { display:inline-block; background:rgba(255,255,255,.12); border:1px solid rgba(255,255,255,.18);
-              padding:3px 10px; border-radius:999px; font-size:.78rem; margin:10px 6px 0 0; color:#e2e8f0; }
+/* page header: Streamlit DS style, white with a primary accent bar */
+.hero {{ border-left: 6px solid {PRIMARY}; background: {SURFACE}; border-radius: 0.5rem;
+         padding: 1.1rem 1.4rem; margin-bottom: 1.2rem; }}
+.hero h1 {{ font-size: 2.1rem; font-weight: 700; color: {TEXT}; margin: 0 0 .2rem 0; padding: 0; }}
+.hero p  {{ color: {MUTED}; margin: 0; font-size: 1rem; }}
+.hero .pill {{ display:inline-block; background:#fff; border:1px solid {BORDER}; color:{TEXT};
+               padding:.1rem .6rem; border-radius:1rem; font-size:.8rem; margin:.6rem .4rem 0 0; }}
 
-div[data-testid="stMetric"] { background:#fff; border:1px solid #e5e7eb; border-radius:14px;
-        padding:14px 16px; box-shadow:0 2px 8px rgba(15,23,42,.05); }
-div[data-testid="stMetricLabel"] p { color:#64748b; font-size:.8rem; text-transform:uppercase; letter-spacing:.4px; }
-div[data-testid="stMetricValue"] { font-size:1.5rem; font-weight:700; color:#0f172a; }
+/* metric cards */
+div[data-testid="stMetric"] {{ background:#fff; border:1px solid {BORDER}; border-radius:0.5rem; padding:.8rem 1rem; }}
+div[data-testid="stMetricLabel"] p {{ color:{MUTED}; font-size:.85rem; }}
+div[data-testid="stMetricValue"] {{ font-size:1.6rem; font-weight:600; color:{TEXT}; }}
 
-.stTabs [data-baseweb="tab-list"] { gap: 6px; }
-.stTabs [data-baseweb="tab"] { background:#f1f5f9; border-radius:10px 10px 0 0; padding:8px 18px; font-weight:600; }
-.stTabs [aria-selected="true"] { background:#1e3a5f !important; color:#fff !important; }
-
-.card { background:#fff; border:1px solid #e5e7eb; border-radius:14px; padding:16px 18px;
-        box-shadow:0 2px 8px rgba(15,23,42,.05); margin-bottom:12px; }
-.urdu { font-family:'Noto Nastaliq Urdu', serif; direction:rtl; text-align:right;
-        font-size:1.15rem; line-height:2.3; color:#0f172a; }
-.badge { display:inline-block; padding:3px 12px; border-radius:999px; color:#fff; font-weight:600; font-size:.85rem; }
-.muted { color:#64748b; font-size:.85rem; }
-.footer { text-align:center; color:#94a3b8; font-size:.8rem; margin-top:28px; padding-top:12px; border-top:1px solid #e5e7eb; }
+.card {{ background:#fff; border:1px solid {BORDER}; border-radius:0.5rem; padding:1rem 1.2rem; margin:.4rem 0 1rem 0; }}
+.urdu {{ font-family:'Noto Nastaliq Urdu', serif; direction:rtl; text-align:right; font-size:1.15rem; line-height:2.3; color:{TEXT}; margin-top:.4rem; }}
+.badge {{ display:inline-block; padding:.15rem .7rem; border-radius:1rem; color:#fff; font-weight:600; font-size:.85rem; }}
+.muted {{ color:{MUTED}; font-size:.9rem; }}
+.footer {{ text-align:center; color:{MUTED}; font-size:.8rem; margin-top:2rem; padding-top:.8rem; border-top:1px solid {BORDER}; }}
 </style>
 """
 
